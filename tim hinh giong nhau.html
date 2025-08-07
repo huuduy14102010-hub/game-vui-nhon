@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Trò chơi: Tìm trái cây giống nhau</title>
+  <style>
+    body {
+      font-family: 'Comic Sans MS', sans-serif;
+      background-color: #fffbea;
+      text-align: center;
+    }
+    h1 {
+      color: #ff6600;
+    }
+    .main-image, .options {
+      margin-top: 20px;
+    }
+    img {
+      width: 120px;
+      height: auto;
+      margin: 10px;
+      border: 3px solid transparent;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+    img:hover {
+      border: 3px solid #ffcc00;
+      cursor: pointer;
+    }
+    .message {
+      font-size: 24px;
+      margin-top: 20px;
+      color: #009900;
+    }
+    .score {
+      font-size: 20px;
+      margin-top: 10px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 10px;
+      background-color: #ffd966;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>🍓 Trò chơi: Tìm trái cây giống nhau 🍇</h1>
+  <p>Nhìn hình chính rồi chọn hình giống nhất nhé!</p>
+
+  <div class="main-image">
+    <h3>Hình chính:</h3>
+    <img src="images/banana.png" alt="Hình chính - Chuối">
+  </div>
+
+  <div class="options">
+    <h3>Chọn hình giống:</h3>
+    <img src="images/apple.png" alt="Táo" onclick="checkAnswer(false)">
+    <img src="images/banana.png" alt="Chuối" onclick="checkAnswer(true)">
+    <img src="images/orange.png" alt="Cam" onclick="checkAnswer(false)">
+  </div>
+
+  <div class="message" id="resultMessage"></div>
+  <div class="score" id="scoreDisplay">Điểm: 0</div>
+  <button onclick="playAgain()">🔁 Chơi lại</button>
+
+  <audio id="correctSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_f4d67f99b4.mp3?filename=success-1-6297.mp3"></audio>
+  <audio id="wrongSound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_f30fba0d2f.mp3?filename=error-126627.mp3"></audio>
+
+  <script>
+    let score = 0;
+    const message = document.getElementById("resultMessage");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+
+    function checkAnswer(isCorrect) {
+      if (isCorrect) {
+        document.getElementById("correctSound").play();
+        message.innerHTML = "🎉 Đúng rồi! Con thật giỏi!";
+        score += 1;
+      } else {
+        document.getElementById("wrongSound").play();
+        message.innerHTML = "❌ Chưa đúng rồi, con thử lại nhé!";
+        if (score > 0) score -= 1;
+      }
+      scoreDisplay.innerText = "Điểm: " + score;
+    }
+
+    function playAgain() {
+      location.reload();
+    }
+  </script>
+</body>
+</html>
